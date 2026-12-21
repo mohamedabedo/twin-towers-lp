@@ -27,9 +27,9 @@ window.LP_CONFIG = {
   LEAD_ENDPOINT: "",            // Google Apps Script web-app URL (see apps-script.gs)
   WHATSAPP_NUMBER: "971555807476", // international format, digits only
   PHONE_DISPLAY: "+971 55 580 7476",
-  TRAKHEESI_PERMIT: "______",
-  BRN: "______",
-  AGENCY: "______"
+  TRAKHEESI_PERMIT: "",
+  BRN: "",
+  AGENCY: ""
 };
 </script>
 
@@ -568,9 +568,9 @@ footer .disc{line-height:1.7;max-width:980px}
     <div class="top">
       <img src="img/logo-dark.svg" alt="Ahmed Anany">
       <div class="reg">
-        <span><span data-t="permit"></span>: <b class="js-permit"></b></span>
-        <span>BRN: <b class="js-brn"></b></span>
-        <span class="js-agency-wrap"><span data-t="agency"></span>: <b class="js-agency"></b></span>
+        <span class="js-reg" data-k="TRAKHEESI_PERMIT"><span data-t="permit"></span>: <b></b></span>
+        <span class="js-reg" data-k="BRN">BRN: <b></b></span>
+        <span class="js-reg" data-k="AGENCY"><span data-t="agency"></span>: <b></b></span>
       </div>
     </div>
     <p class="disc" data-t="disc"></p>
@@ -775,9 +775,7 @@ function waLink(extra){
   return 'https://wa.me/' + C.WHATSAPP_NUMBER.replace(/\D/g,'') + '?text=' + encodeURIComponent(msg);
 }
 document.getElementById('langBtn').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lp_lang', lang); apply(); };
-document.querySelector('.js-permit').textContent = C.TRAKHEESI_PERMIT;
-document.querySelector('.js-brn').textContent = C.BRN;
-document.querySelector('.js-agency').textContent = C.AGENCY;
+document.querySelectorAll('.js-reg').forEach(el => { const v = (C[el.dataset.k]||'').trim(); if (v && !/^_+$/.test(v)) el.querySelector('b').textContent = v; else el.remove(); });
 document.getElementById('yr').textContent = new Date().getFullYear();
 apply();
 
